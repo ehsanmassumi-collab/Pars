@@ -22,6 +22,9 @@ jobs:
           unzip -q *.zip -d app_src
           BUILD_DIR=$(dirname "$(find app_src -name "settings.gradle*" | head -n 1)")
           cd "$BUILD_DIR"
+          if [ ! -f debug.keystore ]; then
+            keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
           chmod +x gradlew
           ./gradlew assembleDebug
 
